@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever💖✨</title>
+    <style>
+        :root {
+            --primary: #ff85a1;
+            --secondary: #ff4d6d;
+            --bg: #fff0f3;
+        }
+        body {
+            background-color: var(--bg);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+        .card {
+            background: white;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.15);
+            padding: 30px;
+            text-align: center;
+            border: 4px solid #fff;
+        }
+        .gif-box { height: 200px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .gif-box img { max-height: 100%; border-radius: 20px; }
+        
+        .love-meter { background: #fff5f7; padding: 15px; border-radius: 20px; margin: 20px 0; }
+        .bar-bg { background: #eee; height: 12px; border-radius: 10px; margin: 10px 0; overflow: hidden; }
+        .bar-fill { height: 100%; width: 0%; background: var(--secondary); transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 24px; border-radius: 50px; cursor: pointer;
+            font-size: 16px; font-weight: bold; margin: 5px; transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 133, 161, 0.3);
+        }
+        .btn:hover { background: var(--secondary); transform: translateY(-2px); }
+        .btn-no { background: #adb5bd; position: relative; }
+
+        .secret-input {
+            border: 2px solid #ffe1e8; padding: 10px; border-radius: 15px;
+            width: 80%; text-align: center; margin-bottom: 10px; outline: none;
+        }
+        .hidden { display: none; }
+        #kiss-msg { font-size: 14px; color: var(--secondary); margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-content">
+        <div class="gif-box">
+            <img id="display-gif" src="https://media.tenor.com/7Y2-0k6E688AAAAM/bubu-dudu-bubu.gif" alt="Bubu Dudu">
+        </div>
+
+        <h1 style="color: var(--secondary); margin-bottom: 5px;">Helllo missss!😘❤️</h1>
+        <p style="margin-top: 0;">I have a surprise for you...</p>
+
+        <div style="margin: 20px 0;">
+            <button class="btn" onclick="giveKiss()">Do you want a very romantic,lovely long kiss😘👀? </button>
+            <p id="kiss-msg"> Just click here😁!</p>
+        </div>
+
+        <div class="love-meter">
+            <p style="font-size: 14px;"><b>Unlock My Secret Note</b><br>(Hint: Our Special Date)</p>
+            <input type="text" id="passcode" class="secret-input" placeholder="Enter code...">
+            <button class="btn" style="padding: 8px 15px; font-size: 14px;" onclick="checkSecret()">Unlock</button>
+            <p id="secret-text" class="hidden" style="color: var(--secondary); padding: 10px; line-height: 1.4;"></p>
+        </div>
+
+        <div class="love-meter">
+            <p style="margin: 0; font-size: 14px;">How much I am Obsessed with you:</p>
+            <div class="bar-bg"><div id="meter-fill" class="bar-fill"></div></div>
+            <button class="btn" onclick="fillMeter()">Check my  Obsession Level</button>
+        </div>
+
+        <h2 style="color: var(--secondary);">Will you be my Valentine?</h2>
+        <div style="display: flex; justify-content: center; gap: 10px;">
+            <button class="btn" onclick="yes()">YES! ❤️</button>
+            <button class="btn btn-no" id="no-btn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Kissing Logic
+        function giveKiss() {
+            const img = document.getElementById('display-gif');
+            const msg = document.getElementById('kiss-msg');
+            img.src = "https://media.tenor.com/Z47r9zW463EAAAAM/bubu-dudu-kiss.gif";
+            msg.innerText = "ummmmmmmnaaaaaaah😘😘💋! This careless boy loves you a lot🥹🫶  Ummmmmmmmaaaaaahhhhhhhhhhh😘😘😘😘";
+            
+            // Revert back after 3 seconds
+            setTimeout(() => {
+                img.src = "https://media.tenor.com/7Y2-0k6E688AAAAM/bubu-dudu-bubu.gif";
+                msg.innerText = " Then just click here!";
+            }, 3000);
+        }
+
+        // 2. Secret Logic
+        function checkSecret() {
+            const code = document.getElementById('passcode').value;
+            const secretText = document.getElementById('secret-text');
+            // CHANGE '1402' to your anniversary or any code you want
+            if(code === '3118') {
+                secretText.innerHTML = "💌 <i>Secret Note:<br>​💖 To My Forever Valentine💖</br><br>My Dearest, Cutest, Sweetest, Amazing, Beautiful Love, Sanjana ❤️✨</br><br>Today isn't just about flowers and chocolates; it’s about celebrating the best thing that ever happened to me: You 🌹. Every moment with you feels like a beautiful dream I never want to wake up from 💭. You are my favorite person in the whole universe 🌌. I am so lucky to have you by my side 👩‍❤️‍👨. I love you more than these few words can ever say... So 😉👇</br><br>My Lifetime Promises to You🥹🫶:</br><br>*​To Always Stay: Through the sun and the storms ☀️⛈️, I promise to be your constant, your rock, and your biggest fan 📣. I'm not going anywhere 👣.</br><br>*To Listen & Lean In: I promise to always hear your heart 💓, even when you aren't speaking 🤫. I’ll always be the shoulder you can lean on 🫂.</br><br>*To Choose You: Every single morning, I will wake up and choose you all over again, for the rest of our lives 🌅♾️.</br><br>Happy Valentine's Day, My Love! 💖💌</br></i>";
+                secretText.classList.remove('hidden');
+            } else {
+                alert("Wrong code, my love😔! You forget our secret code😭");
+            }
+        }
+
+        // 3. Love Meter
+        function fillMeter() {
+            document.getElementById('meter-fill').style.width = '100%';
+        }
+
+        // 4. Moving No Button
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 5. Final Acceptance
+        function yes() {
+            document.getElementById('main-content').innerHTML = `
+                <img src="https://media.tenor.com/vH9_qH6N6pUAAAAM/dudu-bubu.gif" width="200" style="border-radius:20px;">
+                <h1 style="color: var(--secondary);">YAYYYYY! ❤️🎉</h1>
+                <p>​"Yessss! 🎉 Best. News. Ever. 😍 I’m officially the luckiest guy in the universe because I have the most amazing girl by my side. Get ready for a lifetime of hugs, forehead kisses, and me constantly telling you how beautiful you are! 🐻💕😘</p>
+                <p style="font-size: 40px;">💍🌹✨</p>
+            `;
+            spawnHearts();
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-5vh';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.transition = '4s linear';
+                    heart.style.zIndex = '1000';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                        heart.style.opacity = '0';
+                    }, 100);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
